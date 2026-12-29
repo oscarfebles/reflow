@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reflow</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reflow">
+<meta name="theme-color" content="#ffd83d">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#161616,#e9e7e1);--soft:light-dark(#666,#a3a19b);--line:light-dark(#dcdcdc,#383838);--mark:#ffd83d;--ui:'Familjen Grotesk',system-ui,sans-serif;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-read=light]{color-scheme:light}:root[data-read=dark]{color-scheme:dark}
+:root[data-read=sepia]{color-scheme:light;--bg:#f3e8cf;--ink:#3a2e1c;--soft:#7a6a4d;--line:#d9c9a5}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 var(--ui);overflow-x:clip;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;min-height:44px;min-width:44px;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2b6fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--mark);color:#161616;padding:calc(28px + var(--st)) max(20px,5vw) 28px;display:grid;gap:24px}
+.hero h1{font-size:clamp(34px,9vw,52px);line-height:1.03;margin:0;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.hero p{margin:12px 0 0;max-width:34em}
+.art{display:flex;align-items:center;gap:14px;height:170px}
+.art div{background:#fff;border:3px solid #161616;height:100%;padding:12px;overflow:hidden}
+.art .a{width:122px;columns:2;column-gap:8px}.art .b{width:96px;border-radius:16px;border-width:5px;padding:14px 10px}
+.art i{display:block;background:#161616;break-inside:avoid}.art .a i{height:3px;margin-bottom:4px}.art .b i{height:6px;margin-bottom:7px}.art svg{flex:none}
+.open{display:inline-flex;align-items:center;justify-content:center;background:#161616;color:#fff;font-weight:700;font-size:18px;padding:14px 26px;cursor:pointer;justify-self:start;min-height:56px;border-radius:4px}
+.open:focus-within{outline:3px solid #2b6fff;outline-offset:3px}.open input{position:absolute;opacity:0;width:1px;height:1px}
+.lib{padding:26px max(20px,5vw) calc(40px + var(--sb));max-width:1100px;margin:auto}.lib h2{font-size:22px;margin:0 0 14px}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:24px 18px}
+.book{position:relative}.book>button:first-child{display:block;width:100%;text-align:left}
+.cov{display:block;width:100%;aspect-ratio:3/4;background:#eee center top/cover;border:1px solid var(--line)}
+.bar{display:block;height:5px;background:var(--line)}.bar b{display:block;height:100%;background:light-dark(#161616,var(--mark))}
+.book strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25;margin-top:8px;overflow-wrap:anywhere}
+.book small{color:var(--soft);font-size:14px}.del{color:var(--soft);font-size:14px;text-decoration:underline;text-align:left}
+.none{color:var(--soft);max-width:36em;margin:0}
+@media(min-width:680px){.hero{grid-template-columns:1fr auto;align-items:center}.hero .open{grid-column:1}.hero .art{grid-area:1/2/3/3}}
+</style>
+<main id="home">
+  <section class="hero">
+    <div><h1>Lee tus PDF como si fueran libros</h1><p>El texto se reparte en páginas a tu medida, justificado y con la letra que elijas. El archivo no sale de tu dispositivo.</p></div>
+    <label class="open" for="file">Abrir un PDF<input id="file" type="file" accept="application/pdf,.pdf"></label>
+    <div class="art" aria-hidden="true"><div class="a" id="artA"></div><svg width="38" height="24" viewBox="0 0 38 24"><path d="M0 12h33M23 2l11 10-11 10" fill="none" stroke="#161616" stroke-width="4"/></svg><div class="b" id="artB"></div></div>
+  </section>
+  <style>#inst{background:#161616;color:#fff;padding:16px max(20px,5vw)}#inst p{margin:0;max-width:40em}#copy{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}#copy p{margin:0 0 12px;color:var(--soft);max-width:40em}#copy div{display:flex;gap:10px;flex-wrap:wrap}#copy button,#copy label{border:1px solid var(--line);border-radius:6px;padding:10px 16px;min-height:44px;cursor:pointer;position:relative}#copy input{position:absolute;opacity:0;inset:0;width:100%}</style>
+  <section id="inst" hidden><p><b>Instálala antes de añadir libros.</b> En Safari, toca Compartir y luego «Añadir a pantalla de inicio». La app instalada guarda su propia biblioteca, aparte de la de Safari.</p></section>
+  <section class="lib"><h2>Tu biblioteca</h2><p class="none" id="none">Aquí aparecerán los PDF que abras, con lo que llevas leído.</p><div class="books" id="books"></div>
+    <div id="copy" hidden><p>Los libros se guardan en este dispositivo. Si borras la app, se borran con ella: haz una copia de vez en cuando.</p><div><button id="save">Guardar copia</button><label for="back2">Restaurar copia<input id="back2" type="file"></label></div></div></section>
+</main>
+
+<style>
+#read{--fs:19px;--lh:1.5;--m:24px;--ff:Literata,Georgia,serif}
+.top,.bot{position:fixed;left:0;right:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:4px;transition:transform .2s}
+.top{top:0;padding:var(--st) 8px 0;border-bottom:1px solid var(--line)}.bot{bottom:0;padding:6px 18px calc(6px + var(--sb));border-top:1px solid var(--line);gap:14px;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.top b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.top button{display:grid;place-items:center}.top svg,.bot svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.off .top{transform:translateY(-101%)}.off .bot{transform:translateY(101%)}
+.bot{display:block}.sk{display:flex;align-items:center;gap:14px}.bot nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.bot nav button{display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;color:var(--ink);min-height:50px}
+#bMark[aria-pressed=true] path{fill:var(--mark)}#rib{position:absolute;top:var(--st);right:18px;width:20px;height:28px;fill:var(--mark);pointer-events:none}
+.bot input{flex:1;accent-color:var(--ink);height:32px}
+.lock{overflow:hidden;position:fixed;inset:0}
+#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:default}
+.track{position:absolute;inset:0;padding:calc(30px + var(--st)) var(--m) calc(44px + var(--sb));font:400 var(--fs)/var(--lh) var(--ff);column-width:var(--cw);column-gap:calc(2*var(--m));column-fill:auto;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto;orphans:2;widows:2;will-change:transform}
+#meas{visibility:hidden;pointer-events:none}
+.track p{margin:0;text-align:justify;text-indent:1.3em}
+.track :is(h2,h3,h4,h5,figure,pre,.cap)+p:not(.li,.cap,.note),.track p:first-child{text-indent:0}
+.track :is(h2,h3,h4,h5){line-height:1.2;margin:1.3em 0 .6em;hyphens:none;-webkit-hyphens:none;text-wrap:balance;break-after:avoid;break-inside:avoid}
+.track>:first-child{margin-top:0}
+.track h2{font-size:1.55em}.track h3{font-size:1.3em}.track h4{font-size:1.13em}.track h5{font-size:1em}
+.track .li{padding-inline-start:1.1em;text-indent:-1.1em;margin:.3em 0}.track .note{font-size:.82em;color:var(--soft);text-indent:0;margin:.6em 0}
+.track .cap{font-size:.86em;color:var(--soft);text-indent:0;margin:0 0 1em}.track sup{font-size:.68em;line-height:0}
+.track pre{white-space:pre-wrap;font:.78em/1.45 ui-monospace,Menlo,monospace;margin:1em 0;hyphens:none;-webkit-hyphens:none}
+.track figure{margin:1em 0;break-inside:avoid}.track img{display:block;margin:auto;max-width:100%;height:auto;max-height:calc(var(--h) - 2.5em);object-fit:contain;-webkit-user-drag:none}
+#foot{position:absolute;left:0;right:0;bottom:calc(14px + var(--sb));text-align:center;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;pointer-events:none}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);pointer-events:none}
+[data-read=sepia] .vec{mix-blend-mode:multiply}
+[data-read=dark] .vec{filter:invert(.92) hue-rotate(180deg)}
+@media(prefers-color-scheme:dark){:root:not([data-read]):not([data-theme=light]) .vec{filter:invert(.92) hue-rotate(180deg)}}
+.hit{background:var(--mark);color:#161616}
+</style>
+<main id="read" class="reader" hidden>
+  <header class="top">
+    <button id="back" aria-label="Volver a la biblioteca"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b id="name"></b>
+    <button id="bMark" aria-pressed="false" aria-label="Marcar esta página"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>
+    <button id="bSet" aria-label="Letra y tema"><svg viewBox="0 0 24 24"><path d="M2 19L8 5l6 14M4.300 14h7.400M15 19l3.500-8 3.500 8M16.200 16h4.600"/></svg></button>
+  </header>
+  <div id="stage"><article id="text" class="track"></article><div id="meas" class="track" aria-hidden="true"></div><div id="msg" role="status" hidden></div><div id="foot"></div><svg id="rib" viewBox="0 0 24 34" aria-hidden="true" hidden><path d="M0 0h24v34l-12-9-12 9z"/></svg></div>
+  <footer class="bot"><div class="sk"><input id="seek" type="range" min="1" value="1" aria-label="Página"><span id="pos"></span></div>
+    <nav><button id="bToc"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Índice</button><button id="bMar"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg>Marcadores</button><button id="bFind"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg>Buscar</button><button id="orig"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg>Original</button></nav></footer>
+</main>
+
+<style>
+dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:100%;max-width:560px;margin:auto auto 0;max-height:82dvh;border-radius:14px 14px 0 0;overflow:auto}dialog::backdrop{background:#0008}
+.in{padding:18px 20px calc(24px + var(--sb))}.hd{display:flex;align-items:center;justify-content:space-between}.hd h2{margin:0;font-size:22px}
+.row{display:block;margin-top:16px}.row input[type=range]{width:100%;accent-color:var(--ink);height:34px;display:block}
+.seg{display:flex;gap:8px;margin-top:6px}.seg button{flex:1;border:1px solid var(--line);border-radius:6px}.seg [aria-pressed=true]{background:var(--mark);color:#161616;border-color:var(--mark);font-weight:700}
+.list button{display:block;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}.list small{color:var(--soft);font-size:14px;margin-inline-start:8px}
+.tabs{margin:0;flex:1;max-width:280px}.tabs button{padding:0 10px}#dToc .hd{position:sticky;top:0;background:var(--bg);padding:14px 0 10px;gap:16px;z-index:1}#dToc .in{padding-top:0}#dToc{height:82dvh}
+#toc button{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#toc small{flex:none}#toc [aria-current]{background:var(--mark);color:#161616;font-weight:700;padding-inline-end:10px}#toc [aria-current] small{color:#161616}
+.mk{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.mk button{border:0}.mk button:first-child{flex:1}.mk small{display:block;margin:4px 0 0}.list .mk .del{width:auto;flex:none}.mk span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#q{width:100%;border:2px solid var(--ink);background:none;border-radius:6px;padding:12px;margin-top:12px;font-size:17px}
+#dPage{max-width:none;max-height:none;height:100dvh;border-radius:0}#dPage .hd{position:sticky;top:0;left:0;background:var(--bg);padding:var(--st) 16px 0;z-index:1}#view{overflow:auto}#view canvas,#view img{display:block;width:100%;background:#fff}#view.big canvas,#view.big img{width:240%}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(120px + var(--sb));margin:auto;max-width:520px;background:#161616;color:#fff;padding:14px 16px;border-radius:6px;z-index:9;border:1px solid #555}
+</style>
+<dialog id="dSet"><div class="in"><div class="hd"><h2>Lectura</h2><button data-x>Cerrar</button></div>
+  <label class="row" for="fs">Tamaño de letra<input id="fs" type="range" min="14" max="34" step="1"></label>
+  <label class="row" for="lh">Interlineado<input id="lh" type="range" min="1.25" max="2.1" step="0.05"></label>
+  <label class="row" for="mx">Márgenes<input id="mx" type="range" min="10" max="64" step="2"></label>
+  <div class="row">Tipo de letra<div class="seg" id="ff"></div></div>
+  <div class="row">Tema<div class="seg" id="th"></div></div>
+</div></dialog>
+<dialog id="dToc"><div class="in"><div class="hd"><div class="seg tabs"><button id="tToc">Índice</button><button id="tMar">Marcadores</button></div><button data-x>Cerrar</button></div><div class="list" id="toc"></div><div class="list" id="marks" hidden></div></div></dialog>
+<dialog id="dFind"><div class="in"><div class="hd"><h2>Buscar</h2><button data-x>Cerrar</button></div><input id="q" type="search" placeholder="Palabra o frase" aria-label="Buscar en el libro" autocomplete="off"><p id="nres" class="none" style="margin-top:12px"></p><div class="list" id="res"></div></div></dialog>
+<dialog id="dDel"><div class="in"><div class="hd"><h2>¿Quitar este libro?</h2></div><p id="delName"></p><div class="seg"><button data-x>Cancelar</button><button id="delOk" aria-pressed="true">Quitar</button></div></div></dialog>
+<dialog id="dPage"><div class="hd"><button id="zoom">Ampliar</button><span id="pn"></span><button data-x>Cerrar</button></div><div id="view"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
